@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import old data</title>
+<style>
+  :root {
+    --orange: #e68a21;
+    --orange-dark: #c9751a;
+    --red: #d63a2f;
+    --green: #2a8a4f;
+    --text: #2a2a2a;
+    --muted: #666;
+    --border: #e2e2e2;
+    --bg: #faf6ef;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  main {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--orange);
+    border-radius: 10px;
+    padding: 26px;
+  }
+  h1 { margin: 0 0 6px; font-size: 1.3rem; }
+  h2 { margin: 22px 0 8px; font-size: 1rem; }
+  p { line-height: 1.5; font-size: 0.93rem; margin: 8px 0; }
+  .muted { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--orange);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.plain { background: #eee; color: var(--text); }
+  button:hover:not(:disabled) { background: var(--orange-dark); }
+  button.plain:hover:not(:disabled) { background: #e2e2e2; }
+  button:disabled { opacity: 0.55; cursor: default; }
+  #status { margin-top: 14px; font-size: 0.92rem; min-height: 1.2em; }
+  #status.bad { color: var(--red); }
+  #status.good { color: var(--green); }
+  ul { margin: 6px 0 0; padding-left: 20px; font-size: 0.88rem; line-height: 1.5; }
+  a { color: var(--orange-dark); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Import old data</h1>
+  <p class="muted">
+    Earlier versions kept stalls, contracts and bills inside this browser. If you used one of them on this
+    computer, you can copy those records into the database here. Renter accounts are not copied: create each renter
+    under Users Management first, and the records are matched to them by full name.
+  </p>
+
+  <h2>Found in this browser</h2>
+  <table>
+    <tbody id="found"></tbody>
+  </table>
+
+  <p class="muted">
+    <strong>Check first</strong> shows what would happen without saving anything. Records already in the database
+    are skipped, so it is safe to run twice.
+  </p>
+
+  <div class="row">
+    <button type="button" id="check" disabled>Check first</button>
+    <button type="button" id="run" class="plain" disabled>Import</button>
+    <button type="button" id="back" class="plain">Back to the Admin Portal</button>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="result"></div>
+</main>
+
+<script src="valcity_api.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const api = window.ValcityAPI;
+  const KEYS = {
+    stalls: "valcity_stall_records_v1",
+    contracts: "valcity_lease_contracts_v1",
+    billing: "valcity_billing_records_v1"
+  };
+
+  const found = document.getElementById("found");
+  const checkBtn = document.getElementById("check");
+  const runBtn = document.getElementById("run");
+  const statusBox = document.getElementById("status");
+  const resultBox = document.getElementById("result");
+
+  function say(text, kind) {
+    statusBox.textContent = text;
+    statusBox.className = kind || "";
+  }
+
+  function readList(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  // "meat", "Meat Section" and "MEAT" all mean Meat.
+  function cleanSection(value) {
+    const word = String(value || "").replace(/\s*section\s*$/i, "").trim().toLowerCase();
+    return word ? word.charAt(0).toUpperCase() + word.slice(1) : "";
+  }
+
+  // "₱1,500.00" -> 1500; invalid or blank -> "" so the server flags the row cleanly.
+  function parseMoney(value) {
+    if (typeof value === "number") return Number.isFinite(value) ? value : "";
+    if (value === null || value === undefined) return "";
+    const cleaned = String(value).replace(/[^0-9.\-]/g, "");
+    if (cleaned === "") return "";
+    const num = Number(cleaned);
+    return Number.isFinite(num) ? num : "";
+  }
+
+  function firstDefined() {
+    for (let i = 0; i < arguments.length; i += 1) {
+      if (arguments[i] !== undefined && arguments[i] !== null && arguments[i] !== "") {
+        return arguments[i];
+      }
+    }
+    return undefined;
+  }
+
+  // The old records use different field names on each page, so they are mapped here.
+  function build() {
+    const stalls = readList(KEYS.stalls).map(function (raw) {
+      const row = raw && typeof raw === "object" ? raw : {};
+      return {
+        stallNo: row.stall_number || row.stallNumber || row.stallDisplay || row.stallNo || row.stall_no || row.number || "",
+        section: cleanSection(row.section),
+        monthlyRate: parseMoney(firstDefined(row.monthlyRate, row.rental_rate, row.rentalRate, row.rate)),
+        tenantName: row.tenant_name || row.tenantName || row.tenant || ""
+      };
+    });
+
+    const contracts = readList(KEYS.contracts).map(function (raw) {
+      const row = raw && typeof raw === "object" ? raw : {};
+      return {
+        stallNo: row.stallNo || row.stall_no || row.stallNumber || row.stall_number || row.stallDisplay || row.stall || "",
+        tenantName: row.tenantName || row.tenant_name || row.tenant || "",
+        monthlyRent: parseMoney(firstDefined(row.monthlyRent, row.monthly_rent, row.rent, row.rate)),
+        startDate: row.startDate || row.start_date || "",
+        endDate: row.endDate || row.end_date || ""
+      };
+    });
+
+    const billing = readList(KEYS.billing).map(function (raw) {
+      const row = raw && typeof raw === "object" ? raw : {};
+      return {
+        tenantName: row.tenantName || row.tenant_name || row.tenant || "",
+        stallNo: row.stallNo || row.stall_no || row.stallNumber || row.stall_number || row.stallDisplay || row.stall || "",
+        period: row.period || "",
+        dueDate: row.dueDate || row.due_date || "",
+        amount: parseMoney(firstDefined(row.amount, row.amountDue, row.amount_due)),
+        status: row.status || "",
+        paidDate: row.paidDate || row.paid_date || ""
+      };
+    });
+
+    return { stalls: stalls, contracts: contracts, billing: billing };
+  }
+
+  const payload = build();
+  const total = payload.stalls.length + payload.contracts.length + payload.billing.length;
+
+  [["Stalls", payload.stalls.length], ["Contracts", payload.contracts.length], ["Bills", payload.billing.length]]
+    .forEach(function (pair) {
+      const row = document.createElement("tr");
+      const name = document.createElement("td");
+      const count = document.createElement("td");
+      name.textContent = pair[0];
+      count.textContent = String(pair[1]);
+      count.className = "num";
+      row.append(name, count);
+      found.appendChild(row);
+    });
+
+  if (total === 0) {
+    say("Nothing to import: this browser has no old records.", "good");
+  } else {
+    checkBtn.disabled = false;
+  }
+
+  function show(data) {
+    resultBox.replaceChildren();
+
+    const table = document.createElement("table");
+    const head = document.createElement("thead");
+    head.innerHTML = "<tr><th></th><th class='num'>" + (data.dryRun ? "Would add" : "Added") + "</th><th class='num'>Skipped</th></tr>";
+    table.appendChild(head);
+
+    const body = document.createElement("tbody");
+    [["Stalls", "stalls"], ["Contracts", "contracts"], ["Bills", "billing"]].forEach(function (pair) {
+      const row = document.createElement("tr");
+      [pair[0], data.created[pair[1]], data.skipped[pair[1]]].forEach(function (value, index) {
+        const cell = document.createElement("td");
+        cell.textContent = String(value);
+        if (index > 0) cell.className = "num";
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+    });
+    table.appendChild(body);
+    resultBox.appendChild(table);
+
+    if (data.problems.length) {
+      const title = document.createElement("h2");
+      title.textContent = "Needs your attention";
+      const list = document.createElement("ul");
+      data.problems.forEach(function (text) {
+        const item = document.createElement("li");
+        item.textContent = text;
+        list.appendChild(item);
+      });
+      resultBox.append(title, list);
+    }
+  }
+
+  async function send(dryRun) {
+    checkBtn.disabled = true;
+    runBtn.disabled = true;
+    say(dryRun ? "Checking..." : "Importing...");
+
+    const result = await api.importOldData(Object.assign({ dryRun: dryRun }, payload));
+
+    checkBtn.disabled = false;
+
+    if (!result.ok) {
+      say(result.message || "The import did not work.", "bad");
+      return;
+    }
+
+    show(result.data);
+
+    if (dryRun) {
+      say("Nothing was saved. Review the numbers, then select Import.", "good");
+      runBtn.disabled = false;
+    } else {
+      say("Import finished.", "good");
+    }
+  }
+
+  checkBtn.addEventListener("click", function () { send(true); });
+  runBtn.addEventListener("click", function () { send(false); });
+  document.getElementById("back").addEventListener("click", function () {
+    window.location.href = "../Admin Portal/admin_dashboard.html";
+  });
+
+  // Only the admin may be here; anyone else goes to the admin sign-in page.
+  api.requireRole("admin", "../Admin Portal/index.html");
+})();
+</script>
+</body>
+</html>

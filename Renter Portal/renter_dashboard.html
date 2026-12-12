@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Renter Dashboard | Valencia City Public Market</title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="Images/Icons/logo.png"
+    >
+
+
+    <!-- =====================================================
+         RENTER DASHBOARD CSS
+    ====================================================== -->
+
+<link rel="stylesheet" href="renter_style.css">
+</head>
+
+
+<body class="dashboard-body">
+
+
+<!-- =========================================================
+     RENTER DASHBOARD
+========================================================= -->
+
+<div class="dashboard-wrapper">
+
+
+    <!-- =====================================================
+         TOPBAR
+    ====================================================== -->
+
+    <header class="topbar">
+
+
+        <!-- TOPBAR LEFT -->
+        <div class="topbar-left">
+
+
+            <!-- MOBILE HAMBURGER -->
+            <button
+                type="button"
+                class="hamburger-btn"
+                id="hamburgerBtn"
+                aria-label="Open Menu"
+                aria-expanded="false"
+            >
+
+                <img src="Images/Icons/hamburger.png" alt="Menu">
+
+            </button>
+
+
+            <!-- LOGO -->
+            <img
+                src="Images/Icons/logo.png"
+                alt="Valencia City Public Market Logo"
+                class="top-logo"
+            >
+
+
+            <!-- SYSTEM NAME -->
+            <div class="system-text">
+
+                <h1>
+                    VALENCIA CITY PUBLIC MARKET
+                </h1>
+
+                <p>
+                    STALL RENTAL MANAGEMENT SYSTEM
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOPBAR RIGHT -->
+        <div class="topbar-right">
+
+
+            <div class="user-box">
+
+
+                <!-- USER AVATAR -->
+                <img
+                    src="Images/Icons/renter_user.png"
+                    alt="Renter"
+                    class="user-avatar"
+                >
+
+
+                <!-- USER NAME -->
+                <span
+                    class="user-name"
+                    id="userName"
+                >
+                    Renter
+                </span>
+
+
+                <!-- LOGOUT -->
+                <button
+                    type="button"
+                    class="logout-btn"
+                    id="logoutBtn"
+                >
+
+                    <img src="Images/Icons/logout.png" class="logout-icon" alt="">
+
+                    <span>
+                        Logout
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN LAYOUT
+    ====================================================== -->
+
+    <div class="main-layout">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside
+            class="sidebar closed"
+            id="sidebar"
+        >
+
+
+            <!-- SIDEBAR HEADER -->
+            <div class="sidebar-head">
+
+                <button
+                    type="button"
+                    class="sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Close Menu"
+                >
+
+                    <img src="Images/Icons/close.png" alt="Close">
+
+                </button>
+
+            </div>
+
+
+            <!-- SIDEBAR NAVIGATION -->
+            <nav class="side-nav">
+
+
+                <!-- DASHBOARD -->
+                <a
+                    href="renter_dashboard.html"
+                    class="nav-item active"
+                    data-page="dashboard"
+                >
+
+                    <img src="Images/Icons/dashboard.png" class="side-icon" alt="">
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <!-- MY STALL -->
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-page="stall"
+                >
+
+                    <img src="Images/Icons/stall.png" class="side-icon" alt="">
+
+                    <span>
+                        My Stall
+                    </span>
+
+                </a>
+
+
+                <!-- BILLING -->
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-page="billing"
+                >
+
+                    <img src="Images/Icons/billing.png" class="side-icon" alt="">
+
+                    <span>
+                        My Billing
+                    </span>
+
+                </a>
+
+
+                <!-- PAYMENT HISTORY -->
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-page="payments"
+                >
+
+                    <img src="Images/Icons/payments.png" class="side-icon" alt="">
+
+                    <span>
+                        Payment History
+                    </span>
+
+                </a>
+
+
+                <!-- LEASE CONTRACT -->
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-page="lease"
+                >
+
+                    <img src="Images/Icons/lease.png" class="side-icon" alt="">
+
+                    <span>
+                        Lease Contract
+                    </span>
+
+                </a>
+
+
+                <!-- AVAILABLE STALLS (apply) -->
+                <a
+                    href="#apply"
+                    class="nav-item"
+                    data-page="apply"
+                >
+
+                    <img src="Images/Icons/totalstall.png" class="side-icon" alt="">
+
+                    <span>
+                        Apply for a Stall
+                    </span>
+
+                </a>
+
+
+                <!-- MY APPLICATIONS -->
+                <a
+                    href="#applications"
+                    class="nav-item"
+                    data-page="applications"
+                >
+
+                    <img src="Images/Icons/lease.png" class="side-icon" alt="">
+
+                    <span>
+                        My Applications
+                    </span>
+
+                </a>
+
+
+                <!-- MAINTENANCE -->
+                <a
+                    href="#maintenance"
+                    class="nav-item"
+                    data-page="maintenance"
+                >
+
+                    <img src="Images/Icons/settings.png" class="side-icon" alt="">
+
+                    <span>
+                        Maintenance
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+        </aside>
+
+
+
+        <!-- =================================================
+             DASHBOARD CONTENT
+        ================================================== -->
+
+        <main class="content">
+
+            <!-- CONTENT HEADER -->
+            <div class="content-head">
+
+                <h2 id="viewTitle">Renter Portal</h2>
+
+                <!-- DATE AND TIME -->
+                <div class="content-datetime" id="dateTime">
+                    Loading date and time...
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 DASHBOARD VIEW
+            ================================================== -->
+
+            <div id="viewDashboard">
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon-box">
+                            <img src="Images/Icons/totalstall.png" class="stat-icon" alt="">
+                        </div>
+                        <div class="stat-info">
+                            <h4>Assigned Stall</h4>
+                            <span class="stat-value" id="assignedStall">—</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-box">
+                            <img src="Images/Icons/billing.png" class="stat-icon" alt="">
+                        </div>
+                        <div class="stat-info">
+                            <h4>Monthly Bill</h4>
+                            <span class="stat-value" id="monthlyBill">—</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-box">
+                            <img src="Images/Icons/payments.png" class="stat-icon" alt="">
+                        </div>
+                        <div class="stat-info">
+                            <h4>Payments Made</h4>
+                            <span class="stat-value" id="paymentsMade">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-box">
+                            <img src="Images/Icons/overduetenants.png" class="stat-icon" alt="">
+                        </div>
+                        <div class="stat-info">
+                            <h4>Unpaid Balance</h4>
+                            <span class="stat-value" id="pendingBalance">₱0.00</span>
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="overview-panel">
+
+                    <div class="panel-header">
+                        <h3>Overview</h3>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Next Due Date</strong>
+                            <span id="nextDueNote">Monthly rental payment</span>
+                        </div>
+                        <strong class="overview-value" id="nextDueDate">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Rental Status</strong>
+                            <span>Current lease status</span>
+                        </div>
+                        <strong class="overview-value" id="rentalStatus">—</strong>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 MY BILLING VIEW (read only)
+            ================================================== -->
+
+            <div id="viewBilling" hidden>
+
+                <section class="overview-panel rb-empty" id="rbEmpty" hidden>
+                    <h3>No billing yet</h3>
+                    <p id="rbEmptyText"></p>
+                </section>
+
+                <div id="rbContent">
+
+                    <section class="stats-grid" id="rbSummary" aria-live="polite"></section>
+
+                    <section class="overview-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3 id="rbHeading">Monthly bills</h3>
+                                <p class="rb-sub" id="rbSub"></p>
+                            </div>
+
+                            <label class="rb-year">
+                                <span>Year</span>
+                                <select id="rbYear"></select>
+                            </label>
+
+                        </div>
+
+                        <div class="rb-table-scroll">
+
+                            <table class="rb-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Due Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date Paid</th>
+                                        <th>OR No.</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="rbBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p class="rb-note">
+                            The market office sets up your bills and records your
+                            payments. This page only shows them and cannot change them.
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 MY STALL VIEW (read only)
+            ================================================== -->
+
+            <div id="viewStall" hidden>
+
+                <section class="overview-panel rb-empty" id="rsEmpty" hidden>
+                    <h3>No stall assigned yet</h3>
+                    <p id="rsEmptyText"></p>
+                </section>
+
+                <section class="overview-panel" id="rsContent">
+
+                    <div class="panel-header">
+                        <h3>Assigned Stall Details</h3>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Stall Number</strong>
+                            <span>Your assigned market stall</span>
+                        </div>
+                        <strong class="overview-value" id="rsStallNo">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Section</strong>
+                            <span>Market area</span>
+                        </div>
+                        <strong class="overview-value" id="rsSection">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Tenant Name</strong>
+                            <span>Registered stall holder</span>
+                        </div>
+                        <strong class="overview-value" id="rsTenantName">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Monthly Rent</strong>
+                            <span>Current monthly rental rate</span>
+                        </div>
+                        <strong class="overview-value" id="rsMonthlyRent">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Lease Status</strong>
+                            <span>Active contract status</span>
+                        </div>
+                        <strong class="overview-value" id="rsStatus">—</strong>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 PAYMENT HISTORY VIEW (read only)
+            ================================================== -->
+
+            <div id="viewPayments" hidden>
+
+                <section class="overview-panel rb-empty" id="rpEmpty" hidden>
+                    <h3>No payments recorded yet</h3>
+                    <p id="rpEmptyText"></p>
+                </section>
+
+                <div id="rpContent">
+
+                    <section class="overview-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3 id="rpHeading">Payment history</h3>
+                                <p class="rb-sub" id="rpSub"></p>
+                            </div>
+
+                            <label class="rb-year">
+                                <span>Year</span>
+                                <select id="rpYear"></select>
+                            </label>
+
+                        </div>
+
+                        <div class="rb-table-scroll">
+
+                            <table class="rb-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Period</th>
+                                        <th>Amount</th>
+                                        <th>Date Paid</th>
+                                        <th>OR No.</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="rpBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p class="rb-note">
+                            Payments recorded by the market office appear here with their Official Receipt numbers.
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 LEASE CONTRACT VIEW (read only)
+            ================================================== -->
+
+            <div id="viewLease" hidden>
+
+                <section class="overview-panel rb-empty" id="rlEmpty" hidden>
+                    <h3>No lease contract yet</h3>
+                    <p id="rlEmptyText"></p>
+                </section>
+
+                <section class="overview-panel" id="rlContent">
+
+                    <div class="panel-header">
+                        <h3>Lease Contract Details</h3>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Contract Code</strong>
+                            <span>Official market lease reference</span>
+                        </div>
+                        <strong class="overview-value" id="rlCode">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Stall Number</strong>
+                            <span>Covered stall</span>
+                        </div>
+                        <strong class="overview-value" id="rlStallNo">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Monthly Rent</strong>
+                            <span>Agreed contract rate</span>
+                        </div>
+                        <strong class="overview-value" id="rlRent">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Start Date</strong>
+                            <span>Contract effective date</span>
+                        </div>
+                        <strong class="overview-value" id="rlStart">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>End Date</strong>
+                            <span>Contract expiry date</span>
+                        </div>
+                        <strong class="overview-value" id="rlEnd">—</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <div class="overview-info">
+                            <strong>Status</strong>
+                            <span>Current contract state</span>
+                        </div>
+                        <strong class="overview-value" id="rlStatus">—</strong>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- =================================================
+                 APPLY FOR A STALL VIEW
+            ================================================== -->
+
+            <div id="viewApply" hidden>
+
+                <section class="overview-panel rb-empty" id="raNotice" hidden>
+                    <h3 id="raNoticeTitle"></h3>
+                    <p id="raNoticeText"></p>
+                </section>
+
+                <section class="overview-panel" id="raFormPanel" hidden>
+
+                    <div class="panel-header">
+                        <h3 id="raFormTitle">Apply for a stall</h3>
+                    </div>
+
+                    <form id="raForm" class="rq-form" novalidate>
+                        <h4 class="rq-subhead">Applicant information</h4>
+                        <div class="rq-row">
+                            <label class="rq-field"><span>Birthdate</span><input type="date" id="raBirthdate" required></label>
+                            <label class="rq-field"><span>Address</span><input type="text" id="raAddress" maxlength="255" placeholder="Street, barangay, city"></label>
+                        </div>
+                        <h4 class="rq-subhead">Business and stall</h4>
+                        <div class="rq-row">
+                            <label class="rq-field"><span>Business name</span><input type="text" id="raBusinessName" maxlength="120" required></label>
+                            <label class="rq-field"><span>Business type</span><input type="text" id="raBusinessType" maxlength="80" placeholder="e.g. Retail, Food stall" required></label>
+                            <label class="rq-field"><span>Preferred section</span>
+                                <select id="raPreferredSection">
+                                    <option value="">Same as the stall</option>
+                                    <option>Meat</option><option>Fish</option><option>Vegetables</option><option>Rice</option><option>Wholesale</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label class="rq-field">
+                            <span>Products to sell</span>
+                            <input type="text" id="raProducts" maxlength="255" placeholder="e.g. Pork, beef, chicken" required>
+                        </label>
+                        <label class="rq-field">
+                            <span>Message to the market office (optional)</span>
+                            <textarea id="raMessage" rows="2" maxlength="500" placeholder="Any questions?"></textarea>
+                        </label>
+                        <h4 class="rq-subhead">Required documents</h4>
+                        <p class="rb-sub">PDF, JPG or PNG, up to 5 MB each. Documents marked optional apply only when relevant to your business. You can also add them later under My Applications.</p>
+                        <div id="raDocs" class="rq-docs"></div>
+                        <p class="rq-error" id="raError" role="alert" hidden></p>
+                        <div class="rq-actions">
+                            <button type="submit" class="rq-btn" id="raSubmit">Submit application</button>
+                            <button type="button" class="rq-btn rq-btn-plain" id="raCancel">Choose another stall</button>
+                        </div>
+                    </form>
+
+                </section>
+
+                <section class="overview-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Available stalls</h3>
+                            <p class="rb-sub">Choose a stall, then submit your application. The market office reviews it.</p>
+                        </div>
+
+                        <label class="rb-year">
+                            <span>Section</span>
+                            <select id="raSection">
+                                <option value="">All sections</option>
+                                <option>Meat</option>
+                                <option>Fish</option>
+                                <option>Vegetables</option>
+                                <option>Rice</option>
+                                <option>Wholesale</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="rb-table-scroll">
+                        <table class="rb-table">
+                            <thead>
+                                <tr>
+                                    <th>Stall</th>
+                                    <th>Section</th>
+                                    <th>Monthly Rate</th>
+                                    <th>Notes</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="raBody"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 MY APPLICATIONS VIEW
+            ================================================== -->
+
+            <div id="viewApplications" hidden>
+
+                <section class="overview-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>My rental applications</h3>
+                            <p class="rb-sub">Pending, Under Review and Incomplete Requirements applications are still open. Use Documents to add files, or Cancel to withdraw.</p>
+                        </div>
+                    </div>
+
+                    <div class="rb-table-scroll">
+                        <table class="rb-table">
+                            <thead>
+                                <tr>
+                                    <th>Application</th>
+                                    <th>Stall</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Office note</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="rmaBody"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <section class="overview-panel" id="rmaDocsPanel" hidden>
+                    <div class="panel-header">
+                        <div>
+                            <h3 id="rmaDocsTitle">Documents</h3>
+                            <p class="rb-sub" id="rmaDocsNote"></p>
+                        </div>
+                    </div>
+                    <p class="rq-error" id="rmaDocsError" role="alert" hidden></p>
+                    <div id="rmaDocs" class="rq-docs"></div>
+                    <div class="rq-actions">
+                        <button type="button" class="rq-btn" id="rmaResubmit" hidden>I have sent the requested documents</button>
+                        <button type="button" class="rq-btn rq-btn-plain" id="rmaDocsClose">Close</button>
+                    </div>
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 MAINTENANCE VIEW
+            ================================================== -->
+
+            <div id="viewMaintenance" hidden>
+
+                <section class="overview-panel rb-empty" id="rmNotice" hidden>
+                    <h3>No stall yet</h3>
+                    <p>You can report a problem once the market office assigns you a stall.</p>
+                </section>
+
+                <section class="overview-panel" id="rmFormPanel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Report a problem</h3>
+                            <p class="rb-sub" id="rmStallLine"></p>
+                        </div>
+                    </div>
+
+                    <form id="rmForm" class="rq-form" novalidate>
+                        <div class="rq-row">
+                            <label class="rq-field">
+                                <span>Category</span>
+                                <select id="rmCategory">
+                                    <option>Plumbing</option>
+                                    <option>Electrical</option>
+                                    <option>Structural</option>
+                                    <option>Cleaning</option>
+                                    <option selected>Other</option>
+                                </select>
+                            </label>
+                            <label class="rq-field">
+                                <span>Priority</span>
+                                <select id="rmPriority">
+                                    <option>Low</option>
+                                    <option selected>Normal</option>
+                                    <option>High</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label class="rq-field">
+                            <span>What is wrong?</span>
+                            <textarea id="rmDescription" rows="3" maxlength="500" placeholder="Describe the problem (at least 10 characters)."></textarea>
+                        </label>
+                        <p class="rq-error" id="rmError" role="alert" hidden></p>
+                        <div class="rq-actions">
+                            <button type="submit" class="rq-btn" id="rmSubmit">Send request</button>
+                        </div>
+                    </form>
+
+                </section>
+
+                <section class="overview-panel">
+
+                    <div class="panel-header">
+                        <h3>My requests</h3>
+                    </div>
+
+                    <div class="rb-table-scroll">
+                        <table class="rb-table">
+                            <thead>
+                                <tr>
+                                    <th>Request</th>
+                                    <th>Problem</th>
+                                    <th>Priority</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Office note</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="rmBody"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     DASHBOARD MESSAGE MODAL
+========================================================= -->
+
+<div
+    class="msg-modal-overlay"
+    id="msgOverlay1"
+    aria-hidden="true"
+>
+
+
+    <div
+        class="msg-modal-card"
+        id="msgCard1"
+        role="dialog"
+        aria-modal="true"
+    >
+
+
+        <div class="msg-modal-head">
+
+            <div
+                class="msg-icon"
+                id="msgIcon1"
+            >
+                <img src="Images/Icons/warning.png" alt="Warning">
+            </div>
+
+            <h3
+                class="msg-title"
+                id="msgTitle1"
+            >
+                Message
+            </h3>
+
+        </div>
+
+
+        <div class="msg-modal-body">
+
+            <p
+                class="msg-text"
+                id="msgText1"
+            >
+                Message
+            </p>
+
+
+            <div class="msg-actions">
+
+
+                <button
+                    type="button"
+                    class="msg-btn msg-btn-ok"
+                    id="msgOkBtn1"
+                >
+                    OK
+                </button>
+
+
+                <button
+                    type="button"
+                    class="msg-btn msg-btn-cancel"
+                    id="msgCancelBtn1"
+                >
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     RENTER DASHBOARD JAVASCRIPT
+========================================================= -->
+
+<script src="../shared/valcity_api.js"></script>
+
+<script src="renter_script.js"></script>
+<script src="renter_dashboard.js"></script>
+<script src="renter_requests.js"></script>
+
+</body>
+</html>

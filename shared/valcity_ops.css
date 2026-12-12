@@ -1,0 +1,284 @@
+/* Tables, filters and reports shared by the Staff and Admin workspace pages. */
+
+.view-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.view-search,
+.view-filter {
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 10px;
+  background: #ffffff;
+  color: #4a3721;
+  font: inherit;
+  font-size: 14px;
+}
+
+.view-search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.view-filter {
+  flex: 0 1 260px;
+}
+
+.view-refresh {
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #e68a21;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view-refresh:hover {
+  background: #c9751a;
+}
+
+.view-note {
+  margin: 0 0 12px;
+  color: #6e5b45;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.view-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.view-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.view-table th {
+  padding: 12px 10px;
+  background: #fbf3e7;
+  color: #5a3a13;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.view-table td {
+  padding: 11px 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  color: #3c2f1e;
+  vertical-align: middle;
+}
+
+.view-empty {
+  padding: 28px 10px;
+  text-align: center;
+  color: #80684f;
+}
+
+.view-count {
+  margin: 8px 2px 0;
+  color: #80684f;
+  font-size: 12px;
+}
+
+.view-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eee6da;
+  color: #5a3a13;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.view-badge-paid,
+.view-badge-active,
+.view-badge-vacant {
+  background: #dff3e4;
+  color: #1f7a3a;
+}
+
+.view-badge-overdue,
+.view-badge-terminated {
+  background: #fbe0dd;
+  color: #b92323;
+}
+
+.view-badge-pending,
+.view-badge-unpaid,
+.view-badge-maintenance,
+.view-badge-inactive,
+.view-badge-expired {
+  background: #fdf0d5;
+  color: #9a5f06;
+}
+
+.view-pay-btn {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #2a8a4f;
+  color: #ffffff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.view-pay-btn:hover {
+  background: #226f40;
+}
+
+.view-badge-verified,
+.view-badge-inprogress {
+  background: #e5f1fc;
+  color: #1d5f9a;
+}
+
+.view-badge-approved,
+.view-badge-resolved {
+  background: #dff3e4;
+  color: #1f7a3a;
+}
+
+.view-badge-rejected {
+  background: #fbe0dd;
+  color: #b92323;
+}
+
+.view-badge-open {
+  background: #fdf0d5;
+  color: #9a5f06;
+}
+
+.view-badge-cancelled {
+  background: #eee6da;
+  color: #6e5b45;
+}
+
+.view-actions {
+  white-space: nowrap;
+}
+
+.view-actions .view-pay-btn + .view-pay-btn {
+  margin-left: 6px;
+}
+
+.view-btn-plain {
+  background: #f1e7d8;
+  color: #5a3a13;
+}
+
+.view-btn-plain:hover {
+  background: #e6d8c2;
+}
+
+.view-refresh.view-btn-plain:hover {
+  background: #e6d8c2;
+}
+
+.view-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.report-date {
+  flex: 0 1 170px;
+}
+
+.report-output {
+  margin-top: 6px;
+}
+
+.report-head {
+  margin-bottom: 6px;
+}
+
+.report-title {
+  margin: 0 0 4px;
+  color: #3c2f1e;
+  font-size: 20px;
+}
+
+.report-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 10px 0 14px;
+}
+
+.report-tile {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.report-tile-label {
+  color: #80684f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.report-tile-value {
+  color: #3c2f1e;
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.report-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Printing a report: only the report itself goes on the paper. */
+@media print {
+  .topbar,
+  .sidebar,
+  .sidebar-overlay,
+  .view-toolbar,
+  .view-note:not(.report-head .view-note),
+  .content-datetime,
+  .msg-modal-overlay,
+  .ops-dialog-overlay {
+    display: none !important;
+  }
+
+  .content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .report-tile,
+  .view-table-wrap {
+    box-shadow: none;
+    border: 1px solid #cccccc;
+  }
+
+  .view-table-wrap {
+    overflow: visible;
+  }
+}
+
+/* A class that sets display must not beat the hidden attribute. */
+.view-toolbar[hidden],
+.view-table-wrap[hidden],
+.view-count[hidden],
+.report-date[hidden],
+#viewCustom[hidden] {
+  display: none !important;
+}
