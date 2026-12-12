@@ -1,0 +1,347 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lease / Contract | Valencia City Public Market</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="Images/Icons/logo.png" />
+  <link rel="stylesheet" href="admin_style.css" />
+</head>
+
+<body class="dashboard-body">
+<div class="dashboard-wrapper">
+
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu">
+        <img src="Images/Icons/hamburger.png" alt="Menu">
+      </button>
+
+      <img src="Images/Icons/logo.png" class="top-logo" alt="Logo">
+
+      <div class="system-text">
+        <h1>VALENCIA CITY PUBLIC MARKET</h1>
+        <p>STALL RENTAL MANAGEMENT SYSTEM</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="user-box">
+        <img src="Images/Icons/profile.png" class="user-avatar" alt="Profile">
+        <span class="user-name">Admin</span>
+
+        <a href="#" class="logout-btn" id="logoutBtn">
+          <img src="Images/Icons/logout.png" class="logout-icon" alt="Logout">
+          <span>Logout</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+          <img src="Images/Icons/close.png" alt="Close">
+        </button>
+      </div>
+
+      <nav class="side-nav">
+        <a class="nav-item" href="admin_dashboard.html">
+          <img src="Images/Icons/dashboard.png" class="side-icon" alt="">
+          <span>Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="admin_stall_management.html">
+          <img src="Images/Icons/stall.png" class="side-icon" alt="">
+          <span>Stall Management</span>
+        </a>
+
+        <a class="nav-item" href="admin_tenant_management.html">
+          <img src="Images/Icons/tenant.png" class="side-icon" alt="">
+          <span>Tenant Management</span>
+        </a>
+
+        <a class="nav-item active" href="admin_lease&contract.html">
+          <img src="Images/Icons/lease.png" class="side-icon" alt="">
+          <span>Lease / Contract</span>
+        </a>
+
+        <a class="nav-item" href="admin_billing_management.html">
+          <img src="Images/Icons/billing.png" class="side-icon" alt="">
+          <span>Billing</span>
+        </a>
+
+        <a class="nav-item" href="admin_users_management.html">
+          <img src="Images/Icons/usermanagement.png" class="side-icon" alt="">
+          <span>Users Management</span>
+        </a>
+                <a class="nav-item" href="admin_workspace.html#applications" data-view="applications">
+                    <img
+                        src="Images/Icons/lease.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Applications</span>
+                </a>
+
+                <a class="nav-item" href="admin_workspace.html#maintenance" data-view="maintenance">
+                    <img
+                        src="Images/Icons/settings.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Maintenance</span>
+                </a>
+
+                <a class="nav-item" href="admin_workspace.html#reports" data-view="reports">
+                    <img
+                        src="Images/Icons/reports.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Reports</span>
+                </a>
+
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <div class="content-head">
+        <h2>Lease / Contract Management</h2>
+      </div>
+
+      <section class="lc-card">
+
+        <!-- CONTROLS -->
+        <div class="lc-controls-row">
+
+          <div class="lc-search">
+            <img src="Images/Icons/search.png" class="lc-search-icon" alt="">
+            <input type="text" id="contractSearch" placeholder="Search contract...">
+          </div>
+
+          <select id="statusFilter" class="lc-filter">
+            <option value="all">All</option>
+            <option value="active">Active</option>
+            <option value="expired">Expired</option>
+            <option value="pending">Pending</option>
+            <option value="terminated">Terminated</option>
+          </select>
+
+          <button type="button" id="openContractModal" class="lc-add-btn">
+            Create Contract
+          </button>
+
+        </div>
+
+        <!-- CONTRACT TABLE -->
+        <div class="lc-table-wrap">
+          <div class="lc-table-scroll">
+            <table class="lc-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Tenant</th>
+                  <th>Stall</th>
+                  <th>Start</th>
+                  <th>End</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="contractTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABLE FOOTER -->
+        <div class="lc-footer">
+          <div id="lcEntriesText">Showing 0 entries</div>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+</div>
+
+<!-- CREATE CONTRACT MODAL -->
+<div id="createModal" class="lc-modal-overlay">
+  <div class="lc-modal">
+
+    <div class="lc-modal-header">
+      <h3>Create Contract</h3>
+      <button type="button" class="lc-close-btn" onclick="closeCreate()">×</button>
+    </div>
+
+    <form id="contractForm">
+
+      <div class="lc-form-group">
+        <label for="stallSelect">Select Stall</label>
+        <select id="stallSelect" name="stall_id" required>
+          <option value="">Loading stalls...</option>
+        </select>
+      </div>
+
+      <div class="lc-form-group">
+        <label for="contractTenant">Tenant</label>
+        <select id="contractTenant" name="tenant_id" required>
+          <option value="">Loading tenants...</option>
+        </select>
+      </div>
+
+      <div class="lc-form-group">
+        <label for="monthlyRent">Monthly Rent</label>
+        <input type="number" id="monthlyRent" name="monthly_rent" min="0" step="0.01" required>
+      </div>
+
+      <div class="lc-form-group">
+        <label for="startDate">Start Date</label>
+        <input type="date" id="startDate" name="start_date" required>
+      </div>
+
+      <div class="lc-form-group">
+        <label for="endDate">End Date</label>
+        <input type="date" id="endDate" name="end_date" required>
+      </div>
+
+      <div class="lc-modal-actions">
+        <button type="button" class="lc-cancel-btn" onclick="closeCreate()">Cancel</button>
+        <button type="submit" class="lc-save-btn">Save Contract</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- VIEW CONTRACT MODAL -->
+<div id="viewModal" class="lc-modal-overlay">
+  <div class="lc-modal">
+
+    <div class="lc-modal-header">
+      <h3>View Contract</h3>
+      <button type="button" class="lc-close-btn" onclick="closeView()">×</button>
+    </div>
+
+    <div class="lc-form-group">
+      <label>Contract Code</label>
+      <p id="viewCode"></p>
+    </div>
+
+    <div class="lc-form-group">
+      <label>Tenant</label>
+      <p id="viewTenant"></p>
+    </div>
+
+    <div class="lc-form-group">
+      <label>Stall</label>
+      <p id="viewStall"></p>
+    </div>
+
+    <div class="lc-form-group">
+      <label>Start Date</label>
+      <p id="viewStart"></p>
+    </div>
+
+    <div class="lc-form-group">
+      <label>End Date</label>
+      <p id="viewEnd"></p>
+    </div>
+
+    <div class="lc-form-group">
+      <label>Status</label>
+      <p id="viewStatus"></p>
+    </div>
+
+    <div class="lc-modal-actions">
+      <button type="button" class="lc-cancel-btn" onclick="closeView()">Close</button>
+      <button type="button" class="lc-save-btn" id="viewPrintBtn">Print Contract</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- EDIT CONTRACT MODAL -->
+<div id="editModal" class="lc-modal-overlay">
+  <div class="lc-modal">
+
+    <div class="lc-modal-header">
+      <h3>Edit Contract</h3>
+      <button type="button" class="lc-close-btn" onclick="closeEdit()">×</button>
+    </div>
+
+    <form id="editContractForm">
+
+      <div class="lc-form-group">
+        <label for="editStallSelect">Stall</label>
+        <select id="editStallSelect" required>
+          <option value="">Select Stall</option>
+        </select>
+      </div>
+
+      <div class="lc-form-group">
+        <label for="editTenantName">Tenant</label>
+        <input type="text" id="editTenantName" readonly>
+      </div>
+
+      <div class="lc-form-group">
+        <label for="editMonthlyRent">Monthly Rent</label>
+        <input type="number" id="editMonthlyRent" min="0" step="0.01" required>
+      </div>
+
+      <div class="lc-form-group">
+        <label for="editStartDate">Start Date</label>
+        <input type="date" id="editStartDate" required>
+      </div>
+
+      <div class="lc-form-group">
+        <label for="editEndDate">End Date</label>
+        <input type="date" id="editEndDate" required>
+      </div>
+
+      <div class="lc-modal-actions">
+        <button type="button" class="lc-cancel-btn" onclick="closeEdit()">Cancel</button>
+        <button type="submit" class="lc-save-btn">Update Contract</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- MESSAGE MODAL -->
+<div class="msg-modal-overlay" id="msgOverlay1" aria-hidden="true">
+  <div class="msg-modal-card" id="msgCard1" role="dialog" aria-modal="true">
+
+    <div class="msg-modal-head">
+      <div class="msg-icon" id="msgIcon1"></div>
+      <h3 class="msg-title" id="msgTitle1">Message</h3>
+    </div>
+
+    <div class="msg-modal-body">
+      <p class="msg-text" id="msgText1">Text</p>
+
+      <div class="msg-actions">
+        <button type="button" class="msg-btn msg-btn-ok" id="msgOkBtn1">OK</button>
+        <button type="button" class="msg-btn msg-btn-cancel" id="msgCancelBtn1">Cancel</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../shared/valcity_api.js"></script>
+
+<script src="../shared/valcity_print.js"></script>
+<script src="admin_script.js"></script>
+
+</body>
+</html>

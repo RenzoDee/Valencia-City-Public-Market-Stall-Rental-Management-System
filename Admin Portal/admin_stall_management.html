@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Stall Management | Valencia City Public Market</title>
+
+  <link rel="stylesheet" href="admin_style.css">
+  <link rel="icon" type="image/png" href="Images/Icons/logo.png">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-wrapper">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <button class="hamburger-btn" id="hamburgerBtn" type="button">
+        <img src="Images/Icons/hamburger.png" alt="Menu">
+      </button>
+
+      <img src="Images/Icons/logo.png" class="top-logo" alt="Market Logo">
+
+      <div class="system-text">
+        <h1>VALENCIA CITY PUBLIC MARKET</h1>
+        <p>STALL RENTAL MANAGEMENT SYSTEM</p>
+      </div>
+
+    </div>
+
+    <div class="topbar-right">
+      <div class="user-box">
+
+        <img
+          src="Images/Icons/profile.png"
+          class="user-avatar"
+          alt="User Profile"
+        >
+
+        <!-- Static name because PHP was removed -->
+        <span class="user-name">Admin</span>
+
+        <a href="#" class="logout-btn" id="logoutBtn">
+          <img
+            src="Images/Icons/logout.png"
+            class="logout-icon"
+            alt=""
+          >
+          <span>Logout</span>
+        </a>
+
+      </div>
+    </div>
+
+  </header>
+
+  <div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-head">
+        <button
+          class="sidebar-close"
+          id="sidebarClose"
+          type="button"
+          aria-label="Close menu"
+        >
+          <img src="Images/Icons/close.png" alt="Close">
+        </button>
+      </div>
+
+      <nav class="side-nav">
+
+        <a class="nav-item" href="admin_dashboard.html">
+          <img src="Images/Icons/dashboard.png" class="side-icon" alt="">
+          <span>Dashboard</span>
+        </a>
+
+        <a class="nav-item active" href="admin_stall_management.html">
+          <img src="Images/Icons/stall.png" class="side-icon" alt="">
+          <span>Stall Management</span>
+        </a>
+
+        <a class="nav-item" href="admin_tenant_management.html">
+          <img src="Images/Icons/tenant.png" class="side-icon" alt="">
+          <span>Tenant Management</span>
+        </a>
+
+        <a class="nav-item" href="admin_lease&contract.html">
+          <img src="Images/Icons/lease.png" class="side-icon" alt="">
+          <span>Lease / Contract</span>
+        </a>
+
+        <a class="nav-item" href="admin_billing_management.html">
+          <img src="Images/Icons/billing.png" class="side-icon" alt="">
+          <span>Billing</span>
+        </a>
+
+        <a class="nav-item" href="admin_users_management.html">
+          <img src="Images/Icons/usermanagement.png" class="side-icon" alt="">
+          <span>Users Management</span>
+        </a>
+
+                <a class="nav-item" href="admin_workspace.html#applications" data-view="applications">
+                    <img
+                        src="Images/Icons/lease.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Applications</span>
+                </a>
+
+                <a class="nav-item" href="admin_workspace.html#maintenance" data-view="maintenance">
+                    <img
+                        src="Images/Icons/settings.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Maintenance</span>
+                </a>
+
+                <a class="nav-item" href="admin_workspace.html#reports" data-view="reports">
+                    <img
+                        src="Images/Icons/reports.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Reports</span>
+                </a>
+
+      </nav>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <div class="content-head">
+        <h2>Stall Management</h2>
+      </div>
+
+      <section class="sm-panel">
+
+        <!-- TOOLBAR -->
+        <div class="sm-toolbar">
+
+          <div class="sm-tabs" id="sectionTabs">
+            <button class="sm-tab active" type="button" data-section="all">
+              All
+            </button>
+
+            <button class="sm-tab" type="button" data-section="meat">
+              Meat
+            </button>
+
+            <button class="sm-tab" type="button" data-section="fish">
+              Fish
+            </button>
+
+            <button class="sm-tab" type="button" data-section="vegetables">
+              Vegetables
+            </button>
+
+            <button class="sm-tab" type="button" data-section="rice">
+              Rice
+            </button>
+
+            <button class="sm-tab" type="button" data-section="wholesale">
+              Wholesale
+            </button>
+          </div>
+
+          <div class="sm-controls-row">
+
+            <label class="sm-filter">
+              <span>Status:</span>
+
+              <select id="statusFilter">
+                <option value="all" selected>All</option>
+                <option value="occupied">Occupied</option>
+                <option value="vacant">Available</option>
+                <option value="maintenance">Under Maintenance</option>
+              </select>
+            </label>
+
+            <button type="button" class="sm-add" id="addStallBtn">
+              <img
+                src="Images/Icons/add.png"
+                class="sm-btn-icon"
+                alt=""
+              >
+              Add Stall
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- SEARCH -->
+        <div class="sm-search">
+
+          <img
+            src="Images/Icons/search.png"
+            class="sm-search-icon"
+            alt=""
+          >
+
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search stall..."
+            autocomplete="off"
+          >
+
+        </div>
+
+        <!-- STALL TABLE -->
+        <div class="sm-table-wrap">
+
+          <div class="sm-table-scroll" id="smTableScroll">
+
+            <table class="sm-table" id="stallTable">
+
+              <thead>
+                <tr>
+                  <th>Stall No.</th>
+                  <th>Section</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Monthly Rent</th>
+                  <th class="sm-th-actions"></th>
+                </tr>
+              </thead>
+
+              <tbody id="stallTableBody">
+                <!-- Stall records are handled by script.js -->
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="sm-hscroll" id="smHScroll" aria-hidden="true">
+            <div class="sm-hscroll-inner" id="smHScrollInner"></div>
+          </div>
+
+        </div>
+
+        <!-- TABLE FOOTER -->
+        <div class="sm-footer">
+          <div class="sm-entries" id="entriesText">
+            Showing 0 entries
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</div>
+
+<!-- =========================================
+     STALL MODAL: ADD / EDIT
+========================================= -->
+<div
+  class="stall-modal-overlay"
+  id="stallModalOverlay"
+  aria-hidden="true"
+>
+  <div
+    class="stall-modal-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="stallModalTitle"
+  >
+
+    <!-- MODAL HEADER -->
+    <div class="stall-modal-head">
+
+      <h3 class="stall-modal-title" id="stallModalTitle">
+        Add Stall
+      </h3>
+
+      <button
+        type="button"
+        class="stall-modal-close"
+        id="stallModalClose"
+        aria-label="Close"
+      >
+        <span>&times;</span>
+      </button>
+
+    </div>
+
+    <!-- STALL FORM -->
+    <form class="stall-modal-body" id="stallForm">
+
+      <div class="stall-form-grid">
+
+        <!-- SECTION -->
+        <div class="stall-field">
+
+          <label for="section">Section</label>
+
+          <select id="section" name="section" required>
+            <option value="">Loading sections...</option>
+          </select>
+
+        </div>
+
+        <!-- LOCATION -->
+        <div class="stall-field">
+
+          <label for="stallLocation">Location</label>
+
+          <input
+            id="stallLocation"
+            name="location"
+            type="text"
+            maxlength="120"
+            placeholder="e.g. Ground floor, north row"
+            autocomplete="off"
+          >
+
+        </div>
+
+        <!-- STALL NUMBER -->
+        <div class="stall-field">
+
+          <label for="stallDisplay">Stall Number</label>
+
+          <input
+            id="stallDisplay"
+            type="text"
+            placeholder="Auto-generated"
+            disabled
+          >
+
+          <input
+            id="stallNumber"
+            name="stall_number"
+            type="hidden"
+          >
+
+        </div>
+
+        <!-- RENTAL RATE -->
+        <div class="stall-field">
+
+          <label for="rentalRate">Rental Rate</label>
+
+          <div class="money-input">
+
+            <span class="peso">₱</span>
+
+            <input
+              id="rentalRate"
+              name="rental_rate"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="0.00"
+              required
+            >
+
+          </div>
+
+        </div>
+
+        <!-- TENANT: EDIT ONLY -->
+        <div
+          class="stall-field"
+          id="tenantField"
+          style="display: none;"
+        >
+
+          <label for="tenantName">Tenant Name</label>
+
+          <input
+            id="tenantName"
+            name="tenant_name"
+            type="text"
+            readonly
+          >
+
+        </div>
+
+        <!-- STATUS: EDIT ONLY -->
+        <div
+          class="stall-field"
+          id="statusField"
+          style="display: none;"
+        >
+
+          <label for="status">Status</label>
+
+          <select id="status" name="status">
+            <option value="Vacant">Available</option>
+            <option value="Occupied">Occupied</option>
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- FORM ACTIONS -->
+      <div class="stall-modal-actions">
+
+        <button type="submit" class="stall-btn stall-btn-save">
+          Save
+        </button>
+
+        <button
+          type="button"
+          class="stall-btn stall-btn-cancel"
+          id="stallModalCancel"
+        >
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- =========================================
+     MESSAGE MODAL: SUCCESS / ERROR / WARNING
+========================================= -->
+<div
+  class="msg-modal-overlay"
+  id="msgOverlay"
+  aria-hidden="true"
+>
+  <div
+    class="msg-modal-card"
+    id="msgCard"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="msgTitle"
+  >
+
+    <div class="msg-modal-head">
+
+      <div class="msg-icon" id="msgIcon"></div>
+
+      <h3 class="msg-title" id="msgTitle">
+        Message
+      </h3>
+
+    </div>
+
+    <div class="msg-modal-body">
+
+      <p class="msg-text" id="msgText">
+        Message details will appear here.
+      </p>
+
+      <div class="msg-actions">
+
+        <button
+          type="button"
+          class="msg-btn msg-btn-ok"
+          id="msgOkBtn"
+        >
+          OK
+        </button>
+
+        <button
+          type="button"
+          class="msg-btn msg-btn-cancel"
+          id="msgCancelBtn"
+        >
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+<script src="../shared/valcity_api.js"></script>
+<script src="admin_script.js"></script>
+
+</body>
+</html>

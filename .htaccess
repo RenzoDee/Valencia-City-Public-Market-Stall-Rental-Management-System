@@ -1,32 +1,8 @@
-# Site-wide rules. Works the same on XAMPP and on an online Apache host.
-Options -Indexes
-
-# Files that must never be downloaded from the browser.
-<FilesMatch "(?i)(^\.(git|env)|\.(bat|sql|py|log|md|json|ini|bak|sh|ps1|txt|zip|gz|tar|swp)$)">
-    <IfModule mod_authz_core.c>
-        Require all denied
-    </IfModule>
-    <IfModule !mod_authz_core.c>
-        Order deny,allow
-        Deny from all
-    </IfModule>
-</FilesMatch>
-
-# Safe headers on every page.
-<IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "SAMEORIGIN"
-    Header always set Referrer-Policy "same-origin"
-    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-    Header setifempty Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
-    Header always unset X-Powered-By
+# Private: never served to the browser.
+<IfModule mod_authz_core.c>
+    Require all denied
 </IfModule>
-
-# Online only: after HTTPS works, remove the # in front of the lines below
-# to send everyone to the secure address.
-#<IfModule mod_rewrite.c>
-#    RewriteEngine On
-#    RewriteCond %{HTTPS} off
-#    RewriteCond %{HTTP:X-Forwarded-Proto} !https
-#    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-#</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>

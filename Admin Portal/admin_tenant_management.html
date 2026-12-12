@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tenant Management | Valencia City Public Market</title>
+
+  <link rel="icon" type="image/png" href="Images/Icons/logo.png">
+  <link rel="stylesheet" href="admin_style.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-wrapper">
+
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <button
+        class="hamburger-btn"
+        id="hamburgerBtn"
+        type="button"
+        aria-label="Open menu"
+      >
+        <img src="Images/Icons/hamburger.png" alt="Menu">
+      </button>
+
+      <img
+        src="Images/Icons/logo.png"
+        class="top-logo"
+        alt="Market Logo"
+      >
+
+      <div class="system-text">
+        <h1>VALENCIA CITY PUBLIC MARKET</h1>
+        <p>STALL RENTAL MANAGEMENT SYSTEM</p>
+      </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+      <div class="user-box">
+
+        <img
+          src="Images/Icons/profile.png"
+          class="user-avatar"
+          alt="User Profile"
+        >
+
+        <!-- Static username because PHP was removed -->
+        <span class="user-name" id="userName">Administrator</span>
+
+        <a href="#" class="logout-btn" id="logoutBtn">
+          <img
+            src="Images/Icons/logout.png"
+            class="logout-icon"
+            alt=""
+          >
+          <span>Logout</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-head">
+
+        <button
+          class="sidebar-close"
+          id="sidebarClose"
+          type="button"
+          aria-label="Close menu"
+        >
+          <img src="Images/Icons/close.png" alt="Close">
+        </button>
+
+      </div>
+
+      <nav class="side-nav">
+
+        <a class="nav-item" href="admin_dashboard.html">
+          <img src="Images/Icons/dashboard.png" class="side-icon" alt="">
+          <span>Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="admin_stall_management.html">
+          <img src="Images/Icons/stall.png" class="side-icon" alt="">
+          <span>Stall Management</span>
+        </a>
+
+        <a
+          class="nav-item active"
+          href="admin_tenant_management.html"
+        >
+          <img src="Images/Icons/tenant.png" class="side-icon" alt="">
+          <span>Tenant Management</span>
+        </a>
+
+        <a class="nav-item" href="admin_lease&contract.html">
+          <img src="Images/Icons/lease.png" class="side-icon" alt="">
+          <span>Lease / Contract</span>
+        </a>
+
+        <a class="nav-item" href="admin_billing_management.html">
+          <img src="Images/Icons/billing.png" class="side-icon" alt="">
+          <span>Billing</span>
+        </a>
+
+        <a class="nav-item" href="admin_users_management.html">
+          <img src="Images/Icons/usermanagement.png" class="side-icon" alt="">
+          <span>Users Management</span>
+        </a>
+
+                <a class="nav-item" href="admin_workspace.html#applications" data-view="applications">
+                    <img
+                        src="Images/Icons/lease.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Applications</span>
+                </a>
+
+                <a class="nav-item" href="admin_workspace.html#maintenance" data-view="maintenance">
+                    <img
+                        src="Images/Icons/settings.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Maintenance</span>
+                </a>
+
+                <a class="nav-item" href="admin_workspace.html#reports" data-view="reports">
+                    <img
+                        src="Images/Icons/reports.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Reports</span>
+                </a>
+
+      </nav>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <div class="content-head">
+        <h2>Tenant Management</h2>
+      </div>
+
+      <section class="tm-card">
+
+        <!-- SEARCH / FILTER / ASSIGN -->
+        <div class="tm-controls-row">
+
+          <div class="tm-search">
+
+            <img
+              src="Images/Icons/search.png"
+              class="tm-search-icon"
+              alt=""
+            >
+
+            <input
+              type="text"
+              id="tmSearchInput"
+              placeholder="Search tenant..."
+              autocomplete="off"
+            >
+
+          </div>
+
+          <label class="tm-filter">
+
+            <span>Section:</span>
+
+            <select id="tmSectionFilter">
+              <option value="all" selected>All</option>
+              <option value="Meat">Meat</option>
+              <option value="Fish">Fish</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Rice">Rice</option>
+              <option value="Wholesale">Wholesale</option>
+            </select>
+
+          </label>
+
+          <button
+            type="button"
+            class="tm-add-btn"
+            id="assignTenantBtn"
+            onclick="openAssignModal()"
+          >
+            Assign Tenant
+          </button>
+
+        </div>
+
+        <!-- TENANT TABLE -->
+        <div class="tm-table-wrap">
+
+          <div class="tm-table-scroll">
+
+            <table class="tm-table" id="tenantTable">
+
+              <thead>
+                <tr>
+                  <th>Tenant Name</th>
+                  <th>Stall No.</th>
+                  <th>Section</th>
+                  <th>Contact</th>
+                  <th>Balance Due</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="tenantTableBody">
+                <!-- Tenant records rendered by JavaScript -->
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+        <!-- TABLE FOOTER -->
+        <div class="tm-footer">
+          <div id="tmEntriesText">Showing 0 entries</div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</div>
+
+<!-- =========================================
+     ASSIGN TENANT MODAL
+========================================= -->
+<div
+  class="modal-overlay"
+  id="assignModal"
+  aria-hidden="true"
+>
+  <div
+    class="assign-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="assignModalTitle"
+  >
+
+    <div class="assign-header">
+
+      <h3 id="assignModalTitle">Assign Tenant To Stall</h3>
+
+      <button
+        type="button"
+        class="assign-close"
+        onclick="closeAssignModal()"
+        aria-label="Close assignment modal"
+      >
+        &times;
+      </button>
+
+    </div>
+
+    <div class="assign-content">
+
+      <!-- AVAILABLE TENANTS -->
+      <div class="assign-panel">
+
+        <h4>Available Tenants</h4>
+
+        <input
+          type="text"
+          id="tenantSearch"
+          class="assign-search"
+          placeholder="Search tenant..."
+          autocomplete="off"
+        >
+
+        <div class="assign-table-wrap">
+
+          <table class="assign-table">
+
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Select</th>
+              </tr>
+            </thead>
+
+            <tbody id="tenantListBody">
+              <!-- Available tenants rendered by JavaScript -->
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+      <!-- VACANT STALLS -->
+      <div class="assign-panel">
+
+        <h4>Vacant Stalls</h4>
+
+        <input
+          type="text"
+          id="stallSearch"
+          class="assign-search"
+          placeholder="Search stall..."
+          autocomplete="off"
+        >
+
+        <div class="assign-table-wrap">
+
+          <table class="assign-table">
+
+            <thead>
+              <tr>
+                <th>Stall</th>
+                <th>Section</th>
+                <th>Monthly Rate</th>
+                <th>Status</th>
+                <th>Select</th>
+              </tr>
+            </thead>
+
+            <tbody id="stallTableBody">
+              <!-- Vacant stalls rendered by JavaScript -->
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- =========================================
+     TENANT PROFILE MODAL
+========================================= -->
+<div
+  class="modal-overlay"
+  id="viewModal"
+  aria-hidden="true"
+>
+  <div
+    class="profile-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profileName"
+  >
+
+    <div class="profile-header">
+
+      <div class="profile-avatar">👤</div>
+
+      <div>
+        <h3 id="profileName">Tenant Name</h3>
+        <span class="profile-role">Tenant</span>
+      </div>
+
+    </div>
+
+    <div class="profile-body">
+
+      <div class="profile-row">
+        <label>Stall Number</label>
+        <span id="profileStall"></span>
+      </div>
+
+      <div class="profile-row">
+        <label>Section</label>
+        <span id="profileSection"></span>
+      </div>
+
+      <div class="profile-row">
+        <label>Mobile Number</label>
+        <span id="profileMobile"></span>
+      </div>
+
+      <div class="profile-row">
+        <label>Email</label>
+        <span id="profileEmail"></span>
+      </div>
+
+      <div class="profile-row">
+        <label>Status</label>
+        <span id="profileStatus"></span>
+      </div>
+
+    </div>
+
+    <div class="profile-footer">
+
+      <button
+        type="button"
+        class="profile-close-btn"
+        onclick="closeViewModal()"
+      >
+        Close
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- =========================================
+     BILLING HISTORY MODAL (month by month)
+========================================= -->
+<div
+  class="modal-overlay"
+  id="billingHistoryModal"
+  aria-hidden="true"
+>
+  <div
+    class="bh-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bhTitle"
+  >
+
+    <div class="bh-header">
+
+      <div class="bh-heading">
+        <h3 id="bhTitle">Billing history</h3>
+        <p id="bhSub"></p>
+      </div>
+
+      <label class="bh-year">
+        <span>Year</span>
+        <select id="bhYear"></select>
+      </label>
+
+      <button
+        type="button"
+        class="bh-close"
+        id="bhClose"
+        aria-label="Close billing history"
+      >
+        &times;
+      </button>
+
+    </div>
+
+    <div class="bh-summary" id="bhSummary"></div>
+
+    <div class="bh-table-scroll">
+
+      <table class="bh-table">
+
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Due Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date Paid</th>
+            <th>OR No.</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="bhBody"></tbody>
+
+      </table>
+
+    </div>
+
+    <p class="bh-note">
+      Bills are created in the Billing page. Marking a month paid here
+      updates Billing, the dashboard and the renter's own view.
+    </p>
+
+  </div>
+</div>
+
+<!-- =========================================
+     MESSAGE MODAL
+     Used by existing script.js
+========================================= -->
+<div
+  class="msg-modal-overlay"
+  id="msgOverlay1"
+  aria-hidden="true"
+>
+  <div
+    class="msg-modal-card"
+    id="msgCard1"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="msgTitle1"
+  >
+
+    <div class="msg-modal-head">
+
+      <div class="msg-icon" id="msgIcon1"></div>
+
+      <h3 class="msg-title" id="msgTitle1">Message</h3>
+
+    </div>
+
+    <div class="msg-modal-body">
+
+      <p class="msg-text" id="msgText1">Message details</p>
+
+      <div class="msg-actions">
+
+        <button
+          type="button"
+          class="msg-btn msg-btn-ok"
+          id="msgOkBtn1"
+        >
+          OK
+        </button>
+
+        <button
+          type="button"
+          class="msg-btn msg-btn-cancel"
+          id="msgCancelBtn1"
+        >
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- EXISTING SHARED JAVASCRIPT -->
+<script src="../shared/valcity_api.js"></script>
+<script src="../shared/valcity_pay_dialog.js"></script>
+<script src="../shared/valcity_form_dialog.js"></script>
+<script src="../shared/valcity_print.js"></script>
+<script src="admin_script.js"></script>
+
+</body>
+</html>

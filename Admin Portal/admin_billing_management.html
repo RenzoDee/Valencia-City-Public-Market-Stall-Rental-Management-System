@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Billing Management | Valencia City Public Market</title>
+
+    <link rel="icon" type="image/png" href="Images/Icons/logo.png">
+    <link rel="stylesheet" href="admin_style.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-wrapper">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button type="button" class="hamburger-btn" id="hamburgerBtn">
+                <img src="Images/Icons/hamburger.png" alt="Menu">
+            </button>
+
+            <img src="Images/Icons/logo.png" class="top-logo" alt="Logo">
+
+            <div class="system-text">
+                <h1>VALENCIA CITY PUBLIC MARKET</h1>
+                <p>STALL RENTAL MANAGEMENT SYSTEM</p>
+            </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="user-box">
+
+                <img src="Images/Icons/profile.png" class="user-avatar" alt="Profile">
+
+                <span class="user-name">Admin</span>
+
+                <a href="#" class="logout-btn" id="logoutBtn">
+                    <img src="Images/Icons/logout.png" class="logout-icon" alt="Logout">
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-head">
+
+                <button type="button" class="sidebar-close" id="sidebarClose">
+                    <img src="Images/Icons/close.png" alt="Close">
+                </button>
+
+            </div>
+
+            <nav class="side-nav">
+
+                <a class="nav-item" href="admin_dashboard.html">
+                    <img src="Images/Icons/dashboard.png" class="side-icon" alt="">
+                    <span>Dashboard</span>
+                </a>
+
+                <a class="nav-item" href="admin_stall_management.html">
+                    <img src="Images/Icons/stall.png" class="side-icon" alt="">
+                    <span>Stall Management</span>
+                </a>
+
+                <a class="nav-item" href="admin_tenant_management.html">
+                    <img src="Images/Icons/tenant.png" class="side-icon" alt="">
+                    <span>Tenant Management</span>
+                </a>
+
+                <a class="nav-item" href="admin_lease&contract.html">
+                    <img src="Images/Icons/lease.png" class="side-icon" alt="">
+                    <span>Lease / Contract</span>
+                </a>
+
+                <a class="nav-item active" href="admin_billing_management.html">
+                    <img src="Images/Icons/billing.png" class="side-icon" alt="">
+                    <span>Billing</span>
+                </a>
+
+                <a class="nav-item" href="admin_users_management.html">
+                    <img src="Images/Icons/usermanagement.png" class="side-icon" alt="">
+                    <span>Users Management</span>
+                </a>
+
+                <a class="nav-item" href="admin_workspace.html#applications" data-view="applications">
+                    <img
+                        src="Images/Icons/lease.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Applications</span>
+                </a>
+
+                <a class="nav-item" href="admin_workspace.html#maintenance" data-view="maintenance">
+                    <img
+                        src="Images/Icons/settings.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Maintenance</span>
+                </a>
+
+                <a class="nav-item" href="admin_workspace.html#reports" data-view="reports">
+                    <img
+                        src="Images/Icons/reports.png"
+                        class="side-icon"
+                        alt=""
+                    >
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- CONTENT -->
+        <main class="content">
+
+            <div class="content-head">
+                <h2>Billing Management</h2>
+                <div class="content-datetime" id="dateTime">Date and Time</div>
+            </div>
+
+            <!-- BILLING CARD -->
+            <section class="bill-card">
+
+                <!-- CONTROLS -->
+                <div class="bill-controls-row">
+
+                    <div class="bill-search">
+                        <img src="Images/Icons/search.png" class="bill-search-icon" alt="">
+
+                        <input
+                            type="text"
+                            id="searchBilling"
+                            placeholder="Search tenant, stall or bill number"
+                            aria-label="Search bills"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <label class="bill-filter">
+                        <span>Month:</span>
+                        <select id="filterMonth" aria-label="Filter by billing month">
+                            <option value="">All</option>
+                            <option value="01">January</option>
+                            <option value="02">February</option>
+                            <option value="03">March</option>
+                            <option value="04">April</option>
+                            <option value="05">May</option>
+                            <option value="06">June</option>
+                            <option value="07">July</option>
+                            <option value="08">August</option>
+                            <option value="09">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </label>
+
+                    <label class="bill-filter">
+                        <span>Year:</span>
+                        <select id="filterYear" aria-label="Filter by billing year"></select>
+                    </label>
+
+                    <label class="bill-filter">
+                        <span>Status:</span>
+
+                        <select id="filterStatus">
+                            <option value="all">All</option>
+                            <option value="paid">Paid</option>
+                            <option value="pending">Unpaid</option>
+                            <option value="overdue">Overdue</option>
+                        </select>
+                    </label>
+
+                    <button type="button" class="bill-secondary-btn" id="openPaymentHistory">
+                        Payment History
+                    </button>
+
+                    <button type="button" class="bill-secondary-btn" id="openGenerateModal">
+                        Generate Billing
+                    </button>
+
+                    <button type="button" class="bill-add-btn" id="openBillingModal">
+                        <img src="Images/Icons/add.png" class="bill-btn-icon" alt="">
+                        Create Bill
+                    </button>
+
+                </div>
+
+                <!-- BILLING TABLE -->
+                <div class="bill-table-wrap">
+
+                    <div class="bill-table-scroll">
+
+                        <table class="bill-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Billing ID</th>
+                                    <th>Tenant Name</th>
+                                    <th>Stall No.</th>
+                                    <th>Billing Month</th>
+                                    <th>Due Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>OR No.</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="billingTableBody">
+                                <tr>
+                                    <td colspan="8" class="bill-empty">Loading bills...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="bill-footer">
+                    <span class="bill-entries" id="billingEntries">
+                        Showing 0 bills
+                    </span>
+
+                    <div class="bill-totals" id="billingTotals" aria-live="polite"></div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- CREATE BILLING MODAL -->
+<div class="stall-modal-overlay" id="billingModal" aria-hidden="true">
+
+    <div class="stall-modal-card" role="dialog" aria-modal="true" aria-labelledby="createBillingTitle">
+
+        <div class="stall-modal-head">
+            <h3 class="stall-modal-title" id="createBillingTitle">Create Bill</h3>
+
+            <button type="button" class="stall-modal-close" aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <form id="createBillingForm" novalidate>
+
+            <div class="stall-form-grid">
+
+                <div class="stall-field">
+                    <label for="tenantSelect">Tenant</label>
+
+                    <select id="tenantSelect">
+                        <option value="">Select tenant</option>
+                    </select>
+                </div>
+
+                <div class="stall-field">
+                    <label for="stallInput">Stall</label>
+
+                    <input
+                        type="text"
+                        id="stallInput"
+                        placeholder="Filled in from the tenant"
+                        readonly
+                    >
+                </div>
+
+                <div class="stall-field">
+                    <label for="billingMonth">Billing Month</label>
+                    <input type="month" id="billingMonth">
+                </div>
+
+                <div class="stall-field">
+                    <label for="amountDue">Amount</label>
+
+                    <input
+                        type="number"
+                        id="amountDue"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                    >
+                </div>
+
+                <div class="stall-field">
+                    <label for="paymentStatus">Status</label>
+
+                    <select id="paymentStatus">
+                        <option value="Unpaid">Unpaid</option>
+                        <option value="Paid">Paid</option>
+                    </select>
+                </div>
+
+                <div class="stall-field" id="createOrField" style="display: none;">
+                    <label for="createBillingOr">OR Number</label>
+                    <input type="text" id="createBillingOr" maxlength="30" autocomplete="off" placeholder="Official Receipt number">
+                </div>
+
+                <p class="bill-hint" id="createBillingHint" aria-live="polite"></p>
+
+            </div>
+
+            <div class="stall-modal-actions">
+                <button type="submit" class="stall-btn stall-btn-save">
+                    Save Bill
+                </button>
+
+                <button type="button" class="stall-btn stall-btn-cancel">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- GENERATE BILLING MODAL -->
+<div class="stall-modal-overlay" id="generateBillingModal" aria-hidden="true">
+
+    <div class="stall-modal-card delete-modal-card" role="dialog" aria-modal="true" aria-labelledby="generateBillingTitle">
+
+        <div class="stall-modal-head">
+            <h3 class="stall-modal-title" id="generateBillingTitle">Generate Billing</h3>
+
+            <button type="button" class="stall-modal-close" aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <form id="generateBillingForm" novalidate>
+
+            <div class="stall-modal-body">
+
+                <div class="stall-field">
+                    <label for="generateMonth">Billing Month</label>
+                    <input type="month" id="generateMonth">
+                </div>
+
+                <p class="bill-hint bill-hint-block">
+                    Creates one bill for every tenant whose contract covers this month,
+                    using the contract's monthly rent. Tenants who already have a bill
+                    for the month are skipped, so it is safe to run again.
+                </p>
+
+                <div class="delete-actions">
+                    <button type="submit" class="stall-btn stall-btn-save">
+                        Generate Bills
+                    </button>
+
+                    <button type="button" class="stall-btn stall-btn-cancel">
+                        Cancel
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- PAYMENT HISTORY MODAL -->
+<div class="stall-modal-overlay" id="paymentHistoryModal" aria-hidden="true">
+
+    <div class="stall-modal-card" role="dialog" aria-modal="true" aria-labelledby="paymentHistoryTitle" style="max-width: 960px; width: 96%;">
+
+        <div class="stall-modal-head">
+            <h3 class="stall-modal-title" id="paymentHistoryTitle">Payment History</h3>
+
+            <button type="button" class="stall-modal-close" aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <div class="stall-modal-body">
+
+            <div class="bill-controls-row">
+                <div class="bill-search">
+                    <img src="Images/Icons/search.png" class="bill-search-icon" alt="">
+                    <input type="text" id="phSearch" placeholder="Search tenant, stall or OR number" aria-label="Search payments" autocomplete="off">
+                </div>
+
+                <label class="bill-filter">
+                    <span>Month paid:</span>
+                    <select id="phMonth" aria-label="Month the payment was made">
+                        <option value="">All</option>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </label>
+
+                <label class="bill-filter">
+                    <span>Year:</span>
+                    <select id="phYear" aria-label="Year the payment was made"></select>
+                </label>
+            </div>
+
+            <div class="bill-table-scroll" style="max-height: 50vh; overflow: auto;">
+                <table class="bill-table">
+                    <thead>
+                        <tr>
+                            <th>Date Paid</th>
+                            <th>OR No.</th>
+                            <th>Tenant Name</th>
+                            <th>Stall No.</th>
+                            <th>Billing Month</th>
+                            <th>Amount</th>
+                            <th>Receipt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="phBody"></tbody>
+                </table>
+            </div>
+
+            <div class="bill-totals" id="phTotals"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- VIEW BILLING MODAL -->
+<div class="stall-modal-overlay" id="viewBillingModal" aria-hidden="true">
+
+    <div class="stall-modal-card" role="dialog" aria-modal="true" aria-labelledby="viewBillingTitle">
+
+        <div class="stall-modal-head">
+            <h3 class="stall-modal-title" id="viewBillingTitle">Billing Details</h3>
+
+            <button type="button" class="stall-modal-close" aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <div class="stall-modal-body">
+
+            <div class="stall-form-grid">
+
+                <div class="stall-field">
+                    <label for="viewBillingId">Billing ID</label>
+                    <input type="text" id="viewBillingId" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="viewTenantName">Tenant Name</label>
+                    <input type="text" id="viewTenantName" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="viewStallNumber">Stall Number</label>
+                    <input type="text" id="viewStallNumber" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="viewBillingMonth">Billing Month</label>
+                    <input type="text" id="viewBillingMonth" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="viewBillingDue">Due Date</label>
+                    <input type="text" id="viewBillingDue" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="viewBillingAmount">Amount</label>
+                    <input type="text" id="viewBillingAmount" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="viewBillingStatus">Status</label>
+                    <input type="text" id="viewBillingStatus" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="viewBillingPaid">Date Paid</label>
+                    <input type="text" id="viewBillingPaid" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="viewBillingOr">OR Number</label>
+                    <input type="text" id="viewBillingOr" readonly>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EDIT BILLING MODAL -->
+<div class="stall-modal-overlay" id="editBillingModal" aria-hidden="true">
+
+    <div class="stall-modal-card" role="dialog" aria-modal="true" aria-labelledby="editBillingTitle">
+
+        <div class="stall-modal-head">
+            <h3 class="stall-modal-title" id="editBillingTitle">Edit Bill</h3>
+
+            <button type="button" class="stall-modal-close" aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <form id="editBillingForm" novalidate>
+
+            <input type="hidden" id="editBillingId">
+
+            <div class="stall-form-grid">
+
+                <div class="stall-field">
+                    <label for="editTenantName">Tenant</label>
+                    <input type="text" id="editTenantName" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="editStallNumber">Stall Number</label>
+                    <input type="text" id="editStallNumber" readonly>
+                </div>
+
+                <div class="stall-field">
+                    <label for="editBillingMonth">Billing Month</label>
+                    <input type="month" id="editBillingMonth">
+                </div>
+
+                <div class="stall-field">
+                    <label for="editBillingDue">Due Date</label>
+                    <input type="date" id="editBillingDue">
+                </div>
+
+                <div class="stall-field">
+                    <label for="editBillingAmount">Amount</label>
+
+                    <input
+                        type="number"
+                        id="editBillingAmount"
+                        min="0"
+                        step="0.01"
+                    >
+                </div>
+
+                <div class="stall-field">
+                    <label for="editBillingStatus">Status</label>
+
+                    <select id="editBillingStatus">
+                        <option value="Unpaid">Unpaid</option>
+                        <option value="Paid">Paid</option>
+                    </select>
+                </div>
+
+                <div class="stall-field" id="editPaidField">
+                    <label for="editBillingPaid">Date Paid</label>
+                    <input type="date" id="editBillingPaid">
+                </div>
+
+                <div class="stall-field" id="editOrField" style="display: none;">
+                    <label for="editBillingOr">OR Number</label>
+                    <input type="text" id="editBillingOr" maxlength="30" autocomplete="off">
+                </div>
+
+                <p class="bill-hint" id="editBillingLockHint" aria-live="polite"></p>
+
+                <div class="stall-field bill-void-field" id="editVoidField" style="display: none;">
+                    <label for="editVoidReason">Void this payment (only if it was recorded by mistake)</label>
+                    <input type="text" id="editVoidReason" maxlength="200" placeholder="Reason, e.g. marked paid on the wrong tenant">
+                    <button type="button" class="stall-btn bill-void-btn" id="editVoidBtn">Void Payment</button>
+                </div>
+
+            </div>
+
+            <div class="stall-modal-actions">
+                <button type="submit" class="stall-btn stall-btn-save">
+                    Update Bill
+                </button>
+
+                <button type="button" class="stall-btn stall-btn-cancel">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- DELETE BILLING MODAL -->
+<div class="stall-modal-overlay" id="deleteBillingModal" aria-hidden="true">
+
+    <div class="stall-modal-card delete-modal-card" role="alertdialog" aria-modal="true" aria-labelledby="deleteBillingTitle">
+
+        <div class="stall-modal-head">
+            <h3 class="stall-modal-title" id="deleteBillingTitle">Delete Bill</h3>
+
+            <button type="button" class="stall-modal-close" aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <div class="stall-modal-body">
+
+            <p class="delete-message" id="deleteBillingText">
+                Delete this bill?
+            </p>
+
+            <div class="delete-actions">
+
+                <button type="button" class="stall-btn stall-btn-save" id="deleteBillingConfirm">
+                    Delete Bill
+                </button>
+
+                <button type="button" class="stall-btn stall-btn-cancel">
+                    Keep Bill
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MESSAGE MODAL -->
+<div class="msg-modal-overlay" id="msgOverlay1" aria-hidden="true">
+
+    <div class="msg-modal-card" id="msgCard1" role="dialog" aria-modal="true">
+
+        <div class="msg-modal-head">
+            <div class="msg-icon" id="msgIcon1"></div>
+            <h3 class="msg-title" id="msgTitle1">Message</h3>
+        </div>
+
+        <div class="msg-modal-body">
+
+            <p class="msg-text" id="msgText1">Text</p>
+
+            <div class="msg-actions">
+                <button type="button" class="msg-btn msg-btn-ok" id="msgOkBtn1">
+                    OK
+                </button>
+
+                <button type="button" class="msg-btn msg-btn-cancel" id="msgCancelBtn1">
+                    Cancel
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../shared/valcity_api.js"></script>
+
+<script src="../shared/valcity_pay_dialog.js"></script>
+<script src="../shared/valcity_print.js"></script>
+<script src="admin_script.js"></script>
+</body>
+</html>
