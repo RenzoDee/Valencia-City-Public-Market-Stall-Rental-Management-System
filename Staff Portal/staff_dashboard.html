@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Staff Dashboard | Valencia City Public Market
+    </title>
+
+    <!-- MAIN CSS -->
+    <link
+        rel="stylesheet"
+        href="staff_style.css">
+
+    <!-- FAVICON -->
+    <link
+        rel="icon"
+        type="image/png"
+        href="Images/Icons/logo.png">
+
+</head>
+
+
+<body class="dashboard-body">
+
+<div class="dashboard-wrapper">
+
+
+    <!-- =====================================================
+         TOPBAR
+    ====================================================== -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <!-- HAMBURGER -->
+            <button
+                type="button"
+                class="hamburger-btn"
+                id="hamburgerBtn"
+                aria-label="Open Menu"
+                aria-expanded="false">
+
+                <img
+                    src="Images/Icons/hamburger.png"
+                    alt="Menu">
+
+            </button>
+
+
+            <!-- LOGO -->
+            <img
+                src="Images/Icons/logo.png"
+                class="top-logo"
+                alt="Valencia City Public Market Logo">
+
+
+            <!-- SYSTEM TEXT -->
+            <div class="system-text">
+
+                <h1>
+                    VALENCIA CITY PUBLIC MARKET
+                </h1>
+
+                <p>
+                    STALL RENTAL MANAGEMENT SYSTEM
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- USER AREA -->
+        <div class="topbar-right">
+
+            <div class="user-box">
+
+                <img
+                    src="Images/Icons/profile.png"
+                    class="user-avatar"
+                    alt="Staff">
+
+
+                <!-- DYNAMIC FULL NAME -->
+                <span
+                    class="user-name"
+                    id="userName">
+                    Staff
+                </span>
+
+
+                <!-- LOGOUT -->
+                <a
+                    href="index.html"
+                    class="logout-btn"
+                    id="logoutBtn">
+
+                    <img
+                        src="Images/Icons/logout.png"
+                        class="logout-icon"
+                        alt="Logout">
+
+                    <span>
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN LAYOUT
+    ====================================================== -->
+
+    <div class="main-layout">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside
+            class="sidebar"
+            id="sidebar">
+
+
+            <!-- SIDEBAR HEADER -->
+            <div class="sidebar-head">
+
+                <button
+                    type="button"
+                    class="sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Close Menu">
+
+                    <img
+                        src="Images/Icons/close.png"
+                        alt="Close">
+
+                </button>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+            <nav class="side-nav">
+
+                <a
+                    href="staff_dashboard.html"
+                    class="nav-item active"
+                    data-view="dashboard">
+
+                    <img
+                        src="Images/Icons/dashboard.png"
+                        class="side-icon"
+                        alt="Dashboard">
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
+
+                <a
+                    href="staff_workspace.html#billing"
+                    class="nav-item"
+                    data-view="billing">
+
+                    <img
+                        src="Images/Icons/payments.png"
+                        class="side-icon"
+                        alt="Billing &amp; Payments">
+
+                    <span>
+                        Billing &amp; Payments
+                    </span>
+
+                </a>
+
+                <a
+                    href="staff_workspace.html#tenants"
+                    class="nav-item"
+                    data-view="tenants">
+
+                    <img
+                        src="Images/Icons/tenant.png"
+                        class="side-icon"
+                        alt="Tenants">
+
+                    <span>
+                        Tenants
+                    </span>
+
+                </a>
+
+                <a
+                    href="staff_workspace.html#stalls"
+                    class="nav-item"
+                    data-view="stalls">
+
+                    <img
+                        src="Images/Icons/stall.png"
+                        class="side-icon"
+                        alt="Stalls">
+
+                    <span>
+                        Stalls
+                    </span>
+
+                </a>
+
+                <a
+                    href="staff_workspace.html#contracts"
+                    class="nav-item"
+                    data-view="contracts">
+
+                    <img
+                        src="Images/Icons/lease.png"
+                        class="side-icon"
+                        alt="Contracts">
+
+                    <span>
+                        Contracts
+                    </span>
+
+                </a>
+
+                <a
+                    href="staff_workspace.html#applications"
+                    class="nav-item"
+                    data-view="applications">
+
+                    <img
+                        src="Images/Icons/lease.png"
+                        class="side-icon"
+                        alt="">
+
+                    <span>
+                        Applications
+                    </span>
+
+                </a>
+
+                <a
+                    href="staff_workspace.html#maintenance"
+                    class="nav-item"
+                    data-view="maintenance">
+
+                    <img
+                        src="Images/Icons/settings.png"
+                        class="side-icon"
+                        alt="">
+
+                    <span>
+                        Maintenance
+                    </span>
+
+                </a>
+
+                <a
+                    href="staff_workspace.html#reports"
+                    class="nav-item"
+                    data-view="reports">
+
+                    <img
+                        src="Images/Icons/reports.png"
+                        class="side-icon"
+                        alt="">
+
+                    <span>
+                        Reports
+                    </span>
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+
+        <!-- =================================================
+             SIDEBAR OVERLAY
+             
+             Existing script.js detects this.
+             It will remain disabled by the shared JS/CSS.
+        ================================================== -->
+
+        <div
+            class="sidebar-overlay"
+            id="sidebarOverlay">
+        </div>
+
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <main class="content">
+
+
+            <!-- CONTENT HEADER -->
+            <div class="content-head">
+
+                <div>
+
+                    <h2>
+                        Staff Dashboard
+                    </h2>
+
+                </div>
+
+
+                <!-- DATE & TIME -->
+                <div
+                    class="content-datetime"
+                    id="dateTime">
+
+                    Loading...
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- PAYMENTS TODAY -->
+                <div class="stat-card">
+
+                    <img
+                        src="Images/Icons/payments.png"
+                        class="stat-icon"
+                        alt="Payments">
+
+                    <h4>
+                        Payments Today
+                    </h4>
+
+                    <span class="stat-value" id="paymentsToday">
+                        0
+                    </span>
+
+                </div>
+
+
+                <!-- PENDING BILLS -->
+                <div class="stat-card">
+
+                    <img
+                        src="Images/Icons/billing.png"
+                        class="stat-icon"
+                        alt="Billing">
+
+                    <h4>
+                        Unpaid Bills
+                    </h4>
+
+                    <span class="stat-value" id="pendingBills">
+                        0
+                    </span>
+
+                </div>
+
+
+                <!-- TENANTS ASSISTED -->
+                <div class="stat-card">
+
+                    <img
+                        src="Images/Icons/tenant.png"
+                        class="stat-icon"
+                        alt="Tenants">
+
+                    <h4>
+                        Active Tenants
+                    </h4>
+
+                    <span class="stat-value" id="activeTenants">
+                        0
+                    </span>
+
+                </div>
+
+
+                <!-- REPORTS CREATED -->
+                <div class="stat-card">
+
+                    <img
+                        src="Images/Icons/reports.png"
+                        class="stat-icon"
+                        alt="Reports">
+
+                    <h4>
+                        Overdue Bills
+                    </h4>
+
+                    <span class="stat-value" id="overdueBills">
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 OVERVIEW
+            ================================================== -->
+
+            <div class="overview-panel">
+
+                <h3>
+                    Overview
+                </h3>
+
+
+                <!-- TODAY'S COLLECTION -->
+                <div class="collection-box">
+
+                    <strong>
+                        Today's Collection
+                    </strong>
+
+                    <div class="amount" id="collectionsToday">
+                        ₱ 0.00
+                        <span>
+                            ›
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PENDING PAYMENTS -->
+                <div class="collection-box">
+
+                    <strong>
+                        Total Unpaid
+                    </strong>
+
+                    <div class="amount" id="outstandingAmount">
+                        ₱ 0.00
+                        <span>
+                            ›
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     MESSAGE MODAL
+
+     Your existing script.js uses these IDs.
+========================================================= -->
+
+<div
+    class="msg-modal-overlay"
+    id="msgOverlay1"
+    aria-hidden="true">
+
+    <div
+        class="msg-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="msgTitle1">
+
+        <div class="msg-modal-head">
+
+            <div
+                class="msg-icon"
+                id="msgIcon1">
+
+                <img
+                    src="Images/Icons/warning.png"
+                    alt="Message">
+
+            </div>
+
+            <h3
+                class="msg-title"
+                id="msgTitle1">
+                Message
+            </h3>
+
+        </div>
+
+        <div class="msg-modal-body">
+
+            <p
+                class="msg-text"
+                id="msgText1">
+                Message
+            </p>
+
+            <div class="msg-actions">
+
+                <button
+                    type="button"
+                    class="msg-btn msg-btn-ok"
+                    id="msgOkBtn1">
+                    OK
+                </button>
+
+                <button
+                    type="button"
+                    class="msg-btn msg-btn-cancel"
+                    id="msgCancelBtn1">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<script src="../shared/valcity_api.js"></script>
+
+
+
+
+
+<script src="staff_script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+backend/config/config.local.php
+backend/config/config.production.php
+backend/logs/
+tools/backend_panel_settings.json
+tools/backend_panel_error.log
+backups/*.sql
+uploads/*
+!uploads/.htaccess

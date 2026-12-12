@@ -1,0 +1,26 @@
+PUTTING THE SYSTEM ONLINE (trial on a free PHP + MySQL host)
+
+Needs: a host with PHP 8.1+, MySQL/MariaDB, Apache with .htaccess, and free HTTPS.
+
+1. In the host's control panel, create a MySQL database and a database user. Write down the
+   host name, database name, user and password.
+2. Upload everything in this project folder to the host's web folder (public_html or htdocs),
+   EXCEPT: backups\, tests\, context\, tools\, *.bat, shared\valcity_store.js, backend\logs\, backend\config\config.local.php.
+   (tests\ and tools\ are blocked from the web, but they are not needed online; keep tools\check_setup.php only if running step 7 on the host.)
+3. Import database\schema.sql, then database\seed.sql, in the host's phpMyAdmin.
+4. Copy deploy\config.production.php to backend\config\config.production.php ON THE HOST and
+   fill in the four database values. Leave debug false and session.secure true.
+5. Turn on the host's free HTTPS certificate. Then open .htaccess on the host and remove the
+   # in front of the HTTPS redirect lines at the end.
+6. Sign in as admin (password ChangeMe123!) and change the password at once.
+7. Check the setup. Neither check may show a FAIL (backups may say WARN until you make one):
+   - On the host itself (SSH or the host's terminal), where the real settings and database are:
+       php tools/check_setup.php https://your-site-address
+     This checks debug, the database user, the admin password and the folders, as well as the web side.
+   - From any other computer with PHP, to see what the outside world sees:
+       php tools\check_setup.php --remote https://your-site-address
+     This only checks HTTPS, blocked files and headers. It cannot see the host's own settings, so a PASS
+     here does not replace the check on the host. If the host gives no terminal, review step 4 by hand
+     (debug false, session.secure true, a non-root database user) and change the admin password.
+8. Back up: the host's phpMyAdmin Export, or Backup Database.bat on this PC after copying the
+   database across. Keep a copy off the host.

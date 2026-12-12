@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login | Valencia City Public Market</title>
+
+  <link rel="icon" type="image/png" href="Images/Icons/logo.png">
+  <link rel="stylesheet" href="staff_style.css">
+</head>
+
+<body>
+
+<main class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand">
+
+      <img
+        src="Images/Icons/logo.png"
+        alt="Valencia City Public Market Logo"
+        class="logo"
+      >
+
+      <div class="brand-text">
+        <h1>VALENCIA CITY PUBLIC MARKET</h1>
+        <p>STALL RENTAL MANAGEMENT SYSTEM</p>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- LOGIN CARD -->
+  <section class="card" id="loginCard">
+
+    <h2>USER LOGIN</h2>
+
+    <form id="loginForm" method="POST">
+
+      <!-- USERNAME -->
+      <div class="input-group">
+
+        <img
+          src="Images/Icons/user.png"
+          alt="Username"
+        >
+
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Username"
+          autocomplete="username"
+          required
+        >
+
+      </div>
+
+
+      <!-- PASSWORD -->
+      <div class="input-group">
+
+        <img
+          src="Images/Icons/lock.png"
+          alt="Password"
+        >
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="button"
+          class="toggle-btn"
+          id="togglePassword"
+          aria-label="Show password"
+        >
+          <img
+            src="Images/Icons/show.png"
+            id="toggleIcon"
+            alt="Show Password"
+          >
+        </button>
+
+      </div>
+
+
+      <!-- LOGIN -->
+      <button
+        type="submit"
+        class="btn login-btn"
+      >
+        Login
+      </button>
+
+
+      <!-- OR -->
+      <div class="or-container" aria-hidden="true">
+
+        <div class="line"></div>
+
+        <span>OR</span>
+
+        <div class="line"></div>
+
+      </div>
+
+
+      <!-- NEW RENTERS -->
+      <a
+        class="btn register-btn"
+        id="goToRegister"
+        href="../Renter%20Portal/index.html"
+        style="display: block; text-align: center; text-decoration: none; box-sizing: border-box;"
+      >
+        Applying for a stall? Register in the Renter Portal
+      </a>
+
+    </form>
+
+  </section>
+
+</main>
+
+
+<!-- MESSAGE MODAL -->
+<div
+  class="msg-modal-overlay"
+  id="msgOverlay1"
+  aria-hidden="true"
+>
+
+  <div
+    class="msg-modal-card"
+    id="msgCard1"
+    role="dialog"
+    aria-modal="true"
+  >
+
+    <div class="msg-modal-head">
+
+      <div
+        class="msg-icon"
+        id="msgIcon1"
+      ></div>
+
+      <h3
+        class="msg-title"
+        id="msgTitle1"
+      >
+        Message
+      </h3>
+
+    </div>
+
+    <div class="msg-modal-body">
+
+      <p
+        class="msg-text"
+        id="msgText1"
+      >
+        Text
+      </p>
+
+      <div class="msg-actions">
+
+        <button
+          type="button"
+          class="msg-btn msg-btn-ok"
+          id="msgOkBtn1"
+        >
+          OK
+        </button>
+
+        <button
+          type="button"
+          class="msg-btn msg-btn-cancel"
+          id="msgCancelBtn1"
+        >
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script src="../shared/valcity_api.js"></script>
+
+
+<script src="staff_script.js"></script>
+
+</body>
+</html>
